@@ -47,6 +47,7 @@ export function createHud(els, on) {
     els.dice.classList.toggle('ready', !els.dice.disabled);
 
     if (!busy && !over) {
+      els.dice2.hidden = !state.double;
       els.msg.textContent = again ? S.rollAgain(pl.name) : S.rollPrompt(pl.name);
       els.sub.textContent = pl.remote ? S.controlled(pl.remote) : state.double ? S.armedDouble : state.golden ? S.armedGolden(state.golden) : usable.some(Boolean) ? S.itemHint : '';
     }

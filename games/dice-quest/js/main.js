@@ -44,7 +44,7 @@ let again = false;       // the current player earned another roll
 let shownWinner = false;
 
 const hud = createHud({
-  players: $('players'), dock: $('dock'), dice: $('dice'), msg: $('msg'), sub: $('sub'), items: $('items')
+  players: $('players'), dock: $('dock'), dice: $('dice'), dice2: $('dice2'), msg: $('msg'), sub: $('sub'), items: $('items')
 }, { roll: () => doRoll(), item: k => doItem(k) });
 
 /* ---------- the page takes on the map's colours ---------- */
