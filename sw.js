@@ -7,7 +7,7 @@
  * script and stylesheet) to PRECACHE below and bump VERSION.
  * Changing any file: bump VERSION so returning players fetch the new copy.
  */
-var VERSION = 'v16';
+var VERSION = 'v17';
 var CACHE = 'mini-games-' + VERSION;
 var FONT_CACHE = 'mini-games-fonts';   // fonts never change, so they outlive version bumps
 
@@ -125,7 +125,17 @@ var PRECACHE = [
   '/games/gomoku-party/js/render/themes.js', '/games/gomoku-party/js/save.js',
   '/games/gomoku-party/js/ui/hud.js', '/games/gomoku-party/js/ui/input.js',
   '/games/gomoku-party/js/ui/overlay.js', '/games/gomoku-party/js/ui/screens.js',
-  '/games/gomoku-party/style.css'
+  '/games/gomoku-party/style.css',
+  '/games/peekaboo-pals/', '/games/peekaboo-pals/cover.png',
+  '/games/peekaboo-pals/js/audio.js', '/games/peekaboo-pals/js/config.js',
+  '/games/peekaboo-pals/js/core/game.js', '/games/peekaboo-pals/js/core/rng.js',
+  '/games/peekaboo-pals/js/data/decks.js', '/games/peekaboo-pals/js/data/items.js',
+  '/games/peekaboo-pals/js/data/pals.js', '/games/peekaboo-pals/js/main.js',
+  '/games/peekaboo-pals/js/render/fx.js', '/games/peekaboo-pals/js/render/pals.js',
+  '/games/peekaboo-pals/js/save.js', '/games/peekaboo-pals/js/ui/hud.js',
+  '/games/peekaboo-pals/js/ui/overlay.js', '/games/peekaboo-pals/js/ui/screens.js',
+  '/games/peekaboo-pals/js/ui/table.js',
+  '/games/peekaboo-pals/style.css'
 ];
 
 function isFont(url){
