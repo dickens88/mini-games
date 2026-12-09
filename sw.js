@@ -7,7 +7,7 @@
  * script and stylesheet) to PRECACHE below and bump VERSION.
  * Changing any file: bump VERSION so returning players fetch the new copy.
  */
-var VERSION = 'v17';
+var VERSION = 'v18';
 var CACHE = 'mini-games-' + VERSION;
 var FONT_CACHE = 'mini-games-fonts';   // fonts never change, so they outlive version bumps
 
@@ -17,6 +17,7 @@ var PRECACHE = [
   '/404.html',
   '/manifest.webmanifest',
   '/assets/favicon.png',
+  '/games/shared/play-mode.js',
   '/games/crystal-sweeper/', '/games/crystal-sweeper/cover.png',
   '/games/sudoku/',          '/games/sudoku/cover.png',
   '/games/freecell/',        '/games/freecell/cover.png',
