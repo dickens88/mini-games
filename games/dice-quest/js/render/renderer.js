@@ -365,7 +365,7 @@ export function createRenderer(canvas) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * u * 3, (Math.random() - 0.5) * shake * u * 3);
     ctx.drawImage(cache, 0, 0);
-    if (theme.ambient && !REDUCED_MOTION) theme.ambient(ctx, S, time);
+    if (theme.ambient && !REDUCED_MOTION) theme.ambient(ctx, S, time, map);
 
     // bananas wobble a little so they catch the eye
     for (const pos of state.bananas) {

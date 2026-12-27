@@ -64,6 +64,11 @@ export const sfx = {
   slide: () => { tone(880, 0.7, 'triangle', 0.08, 0, 160); noise(0.6, 0.06, 0.05, 1500, 200); },
   warp: () => { tone(220, 0.45, 'sine', 0.08, 0, 1760); tone(1760, 0.45, 'sine', 0.05, 0.1, 220); },
   spell: () => { [784, 1175, 988, 1568, 1319].forEach((f, i) => tone(f, 0.14, 'sine', 0.05, i * 0.06)); tone(196, 0.5, 'triangle', 0.05, 0, 392); },
+  // the opening of Jingle Bells, with sleigh bells
+  jingle: () => {
+    [659, 659, 659, 0, 659, 659, 659, 0, 659, 784, 523, 587, 659].forEach((f, i) => { if (f) tone(f, 0.13, 'triangle', 0.07, i * 0.1); });
+    for (let k = 0; k < 6; k++) noise(0.06, 0.05, k * 0.21, 6000, 9000);
+  },
   star: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.12, 'sine', 0.06, i * 0.06)),
   tick: () => tone(1100, 0.03, 'square', 0.025),
   turn: () => tone(660, 0.08, 'sine', 0.05, 0, 880),

@@ -1,7 +1,7 @@
 // Moving along the route and everything a cell can do. Nothing here draws;
 // it records events for the page to animate.
 
-import { MAX_ITEMS, BUMP_BACK, BOOST, SETBACK, QUAKE_BACK, KRAKEN_BACK, SPELL_ZOOM, COMEBACK_TURNS } from '../config.js';
+import { MAX_ITEMS, BUMP_BACK, BOOST, SETBACK, QUAKE_BACK, KRAKEN_BACK, SPELL_ZOOM, SLEIGH, COMEBACK_TURNS } from '../config.js';
 import { getMap } from './map.js';
 import { ITEMS } from '../data/items.js';
 import { nextRandom } from './rng.js';
@@ -131,10 +131,13 @@ function cellEffect(state, pi, depth) {
     case 'spell':
       castSpell(state, pi, depth);
       break;
+    case 'santa':
+      visitSanta(state, pi, depth);
+      break;
   }
 }
 
-// from: 'box' (a treasure cell), 'gift' (the wizard) or 'comeback' (last for too long)
+// from: 'box' (a treasure cell), 'gift' (the wizard), 'santa' or 'comeback' (last for too long)
 function giveItem(state, pi, from) {
   const pl = state.players[pi];
   const item = drawItem(state, pi);
@@ -189,6 +192,23 @@ function castSpell(state, pi, depth) {
     case 'gift':
       racing.forEach(qi => giveItem(state, qi, 'gift'));
       break;
+  }
+}
+
+// Santa hands everyone still racing a present, then gives whoever is furthest
+// behind a lift on the sleigh (all of them, on a tie; nobody if everyone is level)
+function visitSanta(state, pi, depth) {
+  const pl = state.players[pi];
+  emit(state, 'santa', { pi, pos: pl.pos });
+  const racing = state.players.map((q, qi) => qi).filter(qi => !state.players[qi].rank);
+  racing.forEach(qi => giveItem(state, qi, 'santa'));
+  const low = Math.min(...racing.map(qi => state.players[qi].pos));
+  const riders = racing.filter(qi => state.players[qi].pos === low);
+  if (riders.length === racing.length) return;
+  for (const qi of riders) {
+    moveBy(state, qi, SLEIGH, 'sleigh');
+    // only the player whose turn it is gets what the sleigh lands them on
+    if (qi === pi && depth < 2) cellEffect(state, pi, depth + 1);
   }
 }
 

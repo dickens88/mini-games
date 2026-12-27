@@ -7,7 +7,7 @@
  * script and stylesheet) to PRECACHE below and bump VERSION.
  * Changing any file: bump VERSION so returning players fetch the new copy.
  */
-var VERSION = 'v18';
+var VERSION = 'v19';
 var CACHE = 'mini-games-' + VERSION;
 var FONT_CACHE = 'mini-games-fonts';   // fonts never change, so they outlive version bumps
 
@@ -36,6 +36,7 @@ var PRECACHE = [
   '/games/dice-quest/js/data/maps/index.js', '/games/dice-quest/js/data/maps/jungle.js',
   '/games/dice-quest/js/data/maps/sea.js', '/games/dice-quest/js/data/maps/space.js',
   '/games/dice-quest/js/data/maps/mushroom.js', '/games/dice-quest/js/render/themes/mushroom.js',
+  '/games/dice-quest/js/data/maps/christmas.js', '/games/dice-quest/js/render/themes/christmas.js',
   '/games/dice-quest/js/main.js', '/games/dice-quest/js/render/anim.js',
   '/games/dice-quest/js/render/board-art.js', '/games/dice-quest/js/render/kit.js',
   '/games/dice-quest/js/render/renderer.js', '/games/dice-quest/js/render/themes/index.js',

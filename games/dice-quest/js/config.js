@@ -9,6 +9,7 @@ export const SETBACK = 3;        // setback cells and bananas
 export const QUAKE_BACK = 2;     // jungle earthquake: everyone else
 export const KRAKEN_BACK = 6;    // sea kraken: the leader
 export const SPELL_ZOOM = 5;     // mushroom wizard: the zoom spell
+export const SLEIGH = 4;         // christmas Santa: last place rides the sleigh this far
 export const COMEBACK_TURNS = 4; // last at the start of this many turns in a row → a free prize spin
 
 export const SEATS = [

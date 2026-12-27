@@ -394,6 +394,26 @@ const DIRECT = {
     const p = cell(e.to);
     renderer.burst(p.x, p.y, ['#C69CFF', '#FFE27A', '#fff'], 16, 18, 'spark');
   },
+  async santa(e) {
+    sfx.jingle();
+    const p = cell(e.pos), cols = ['#E63946', '#FFFFFF', '#FFD166', '#2A9D8F'];
+    renderer.burst(p.x, p.y, cols, 28, 24, 'spark');
+    renderer.burst(p.x, p.y, ['#FFFFFF', '#DDF1FF'], 18, 14, 'puff');
+    popAt(e.pi, '🎅 ' + S.santaPop);
+    toast('🎅 ' + S.santa);
+    await scene.cheer(e.pi, 2);
+  },
+  async sleigh(e) {
+    sfx.whoosh();
+    popAt(e.pi, '🛷 ' + S.sleighPop);
+    toast('🛷 ' + S.sleigh(who(e.pi).name));
+    for (let k = 0; k < e.path.length; k++) {
+      await scene.hop(e.pi, cell(e.path[k]), 0.14, 1.4, v => { renderer.trail(v.x, v.y, '#E63946'); renderer.trail(v.x, v.y, '#FFD166'); });
+    }
+    const p = cell(e.to);
+    renderer.burst(p.x, p.y, ['#E63946', '#FFD166', '#fff'], 16, 18, 'spark');
+    sfx.home();
+  },
   async sleep(e) {
     sfx.bad();
     const v = visOf(e.victim);

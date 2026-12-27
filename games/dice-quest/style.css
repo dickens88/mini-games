@@ -188,7 +188,7 @@ button{ font:inherit; color:inherit; }
 .seg button[aria-checked="true"]{ background:#fff; color:var(--text); box-shadow:0 2px 6px rgba(31,42,68,.15); }
 .seg button:focus-visible{ outline:2px solid var(--text); outline-offset:1px; }
 
-.maps{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.maps{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
 .map-card{
   cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0;
   background:#F3F6FA; border:3px solid transparent; border-radius:14px; padding:6px 6px 8px;

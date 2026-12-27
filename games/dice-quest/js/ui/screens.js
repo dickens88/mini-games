@@ -86,7 +86,7 @@ export function setupScreen(overlay, setup, { canResume, onStart, onResume, onMa
 
 export function helpScreen(overlay, mapDef, onClose) {
   const k = mapDef.kinds;
-  const order = ['ladder', 'slide', 'portal', 'boost', 'setback', 'trap', 'box', 'again', 'quake', 'kraken', 'shuffle', 'spell'];
+  const order = ['ladder', 'slide', 'portal', 'boost', 'setback', 'trap', 'box', 'again', 'quake', 'kraken', 'shuffle', 'spell', 'santa'];
   overlay.show(`
     <h2>${S.help}</h2>
     <div class="how">
